@@ -8,7 +8,19 @@ PROJECT_DIR = Path(__file__).resolve().parent
 
 SECRET_KEY = config('SECRET_KEY')
 DEBUG = config('DEBUG', default=False, cast=bool)
-ALLOWED_HOSTS = [host.strip() for host in config('ALLOWED_HOSTS', default='.vercel.app,127.0.0.1,localhost,.com').split(',')]
+ALLOWED_HOSTS = [host.strip() for host in config('ALLOWED_HOSTS', default='.up.railway.app,127.0.0.1,localhost,.com').split(',')]
+CSRF_TRUSTED_ORIGINS = [o.strip() for o in config('CSRF_TRUSTED_ORIGINS', default='', cast=str).split(',') if o.strip()]
+
+# Railway: automatically trust the service's generated public domain,
+# so existing env vars (ALLOWED_HOSTS etc.) don't need to change.
+RAILWAY_PUBLIC_DOMAIN = os.environ.get('RAILWAY_PUBLIC_DOMAIN')
+if RAILWAY_PUBLIC_DOMAIN:
+    ALLOWED_HOSTS.append(RAILWAY_PUBLIC_DOMAIN)
+    CSRF_TRUSTED_ORIGINS.append(f'https://{RAILWAY_PUBLIC_DOMAIN}')
+
+# Railway terminates HTTPS at its proxy; trust its forwarded protocol header
+# so SECURE_SSL_REDIRECT doesn't cause a redirect loop.
+SECURE_PROXY_SSL_HEADER = ('HTTP_X_FORWARDED_PROTO', 'https')
 ADMIN_PATH = config('ADMIN_PATH')
 
 INSTALLED_APPS = [
@@ -48,6 +60,7 @@ ROOT_URLCONF = 'core.project.urls'
 
 
 
+WSGI_APPLICATION = 'core.project.wsgi.application'
 ASGI_APPLICATION = 'core.project.asgi.application'
 
 

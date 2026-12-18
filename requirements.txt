@@ -44,3 +44,4 @@ tqdm==4.66.5
 tzdata==2024.1
 urllib3==2.5.0
 whitenoise==6.6.0
+gunicorn==23.0.0
