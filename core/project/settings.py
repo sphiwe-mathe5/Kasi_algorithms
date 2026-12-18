@@ -155,11 +155,35 @@ MEDIA_ROOT = "media/"
 UPLOAD_ROOT = 'media/uploads'
 MEDIA_URL = config('MEDIA_URL')
 
+def _normalize_private_key(raw):
+    """Turn a pasted PEM private key into a clean multi-line PEM string.
+
+    Hosting dashboards (Railway, Vercel) store the key in different shapes:
+    real newlines, literal "\\n" sequences (sometimes double-escaped), CRLF,
+    or still wrapped in the quotes / trailing comma from the JSON key file.
+    """
+    key = raw.strip()
+    # Drop JSON leftovers: a trailing comma and surrounding quotes.
+    key = key.rstrip(',').strip().strip('"').strip("'")
+    # Convert escaped newlines (double-escaped first) and CRLF to real newlines.
+    key = key.replace('\\\\n', '\n').replace('\\n', '\n')
+    key = key.replace('\r\n', '\n').replace('\r', '\n')
+    lines = [line.strip() for line in key.split('\n') if line.strip()]
+    if (not lines or not lines[0].startswith('-----BEGIN')
+            or not lines[-1].startswith('-----END') or not lines[-1].endswith('-----')):
+        raise ValueError(
+            'GOOGLE_CLOUD_PRIVATE_KEY is not a complete PEM key: it must start with '
+            '"-----BEGIN PRIVATE KEY-----" and end with "-----END PRIVATE KEY-----". '
+            'Re-copy the "private_key" value from the service account JSON file.'
+        )
+    return '\n'.join(lines) + '\n'
+
+
 GS_CREDENTIALS = service_account.Credentials.from_service_account_info({
     "type": config("GOOGLE_CLOUD_TYPE", default="service_account"),
     "project_id": config("GOOGLE_CLOUD_PROJECT_ID"),
     "private_key_id": config("GOOGLE_CLOUD_PRIVATE_KEY_ID"),
-    "private_key": config("GOOGLE_CLOUD_PRIVATE_KEY").replace("\\n", "\n"),
+    "private_key": _normalize_private_key(config("GOOGLE_CLOUD_PRIVATE_KEY")),
     "client_email": config("GOOGLE_CLOUD_CLIENT_EMAIL"),
     "client_id": config("GOOGLE_CLOUD_CLIENT_ID"),
     "auth_uri": config("GOOGLE_CLOUD_AUTH_URI", default="https://accounts.google.com/o/oauth2/auth"),
