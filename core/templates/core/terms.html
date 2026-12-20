@@ -46,25 +46,7 @@
 </head>
 <body>
 
-    <!-- Modern Navbar -->
-    <nav class="navbar-modern" id="navbar">
-        <div class="container nav-container" style="justify-content: center; position: relative;">
-            <a href="{% url 'index' %}" class="nav-brand" style="position: absolute; left: 2rem;">
-                <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" class="nav-logo" style="height: 35px; filter: none;">
-            </a>
-            <ul class="nav-links">
-                <li><a href="{% url 'about' %}" style="color: var(--text-main);">Company</a></li>
-                <li><a href="{% url 'index' %}#services">Services</a></li>
-                <li><a href="{% url 'index' %}#portfolio">Portfolio</a></li>
-                <li><a href="mailto:kasialgorithms@gmail.com">Contact</a></li>
-            </ul>
-            <div style="position: absolute; right: 2rem;">
-                {% if user.is_authenticated %}
-                <a href="{% url 'user-posts' user.username %}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Profile</a>
-                {% endif %}
-            </div>
-        </div>
-    </nav>
+    {% include 'core/partials/navbar.html' with active='terms' %}
 
     <!-- Page Header -->
     <section class="hero" style="min-height: 40vh; padding-top: 150px; align-items: flex-start;">
@@ -181,82 +163,8 @@
         </div>
     </section>
 
-    <!-- Modern Footer -->
-    <footer class="footer-modern">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col" style="grid-column: span 2;">
-                    <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" style="height: 40px; filter: none; margin-bottom: 1.5rem;">
-                    <p style="color: var(--text-muted); max-width: 400px; margin-bottom: 2rem;">Architecting the future of African enterprise through rigorous software engineering, artificial intelligence, and digital transformation.</p>
-                    <div style="display: flex; gap: 1rem;">
-                        <a href="https://www.linkedin.com/company/109209189/" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.facebook.com/profile.php?id=61561356537135&mibextid=LQQJ4d" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/kasialgorithms/profilecard/?igsh=MTVzYXJpMzhnZWJ5bg==" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h5>Services</h5>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'index' %}#services">Software Engineering</a></li>
-                        <li><a href="{% url 'index' %}#services">AI Automation</a></li>
-                        <li><a href="{% url 'index' %}#services">Digital Transformation</a></li>
-                        <li><a href="{% url 'index' %}#services">Growth Platforms</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h5>Company</h5>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'about' %}">About Us</a></li>
-                        <li><a href="mailto:kasialgorithms@gmail.com">Contact</a></li>
-                        <li><a href="#terms">Terms & Conditions</a></li>
-                        <li><a href="#privacy">Privacy Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Kasi Algorithms. All rights reserved.</p>
-                <button id="scrollToTop" style="background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;">
-                    Back to top <i class="fas fa-arrow-up"></i>
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Intersection Observer & Interactions -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Scroll Reveals
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-            // Navbar Scrolled State
-            const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            });
-
-            // Scroll to Top
-            document.getElementById('scrollToTop').addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        });
-    </script>
+    {% include 'core/partials/footer.html' %}
+    {% include 'core/partials/site_js.html' %}
 </body>
 </html>
+

@@ -148,12 +148,22 @@ STATICFILES_STORAGE = "whitenoise.storage.CompressedManifestStaticFilesStorage"
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-DEFAULT_FILE_STORAGE = 'storages.backends.gcloud.GoogleCloudStorage'
-GS_PROJECT_ID = config('GS_PROJECT_ID')
-GS_BUCKET_NAME = config('GS_BUCKET_NAME')
-MEDIA_ROOT = "media/"
-UPLOAD_ROOT = 'media/uploads'
-MEDIA_URL = config('MEDIA_URL')
+# Local development (run_local.ps1 sets USE_LOCAL_MEDIA=True): keep uploads on
+# disk and skip Google Cloud credentials entirely. Production leaves this False.
+USE_LOCAL_MEDIA = config('USE_LOCAL_MEDIA', default=False, cast=bool)
+
+if USE_LOCAL_MEDIA:
+    DEFAULT_FILE_STORAGE = 'django.core.files.storage.FileSystemStorage'
+    MEDIA_URL = '/media/'
+    MEDIA_ROOT = BASE_DIR.parent / 'media'
+    UPLOAD_ROOT = MEDIA_ROOT / 'uploads'
+else:
+    DEFAULT_FILE_STORAGE = 'storages.backends.gcloud.GoogleCloudStorage'
+    GS_PROJECT_ID = config('GS_PROJECT_ID')
+    GS_BUCKET_NAME = config('GS_BUCKET_NAME')
+    MEDIA_ROOT = "media/"
+    UPLOAD_ROOT = 'media/uploads'
+    MEDIA_URL = config('MEDIA_URL')
 
 def _normalize_private_key(raw):
     """Turn a pasted PEM private key into a clean multi-line PEM string.
@@ -179,32 +189,43 @@ def _normalize_private_key(raw):
     return '\n'.join(lines) + '\n'
 
 
-GS_CREDENTIALS = service_account.Credentials.from_service_account_info({
-    "type": config("GOOGLE_CLOUD_TYPE", default="service_account"),
-    "project_id": config("GOOGLE_CLOUD_PROJECT_ID"),
-    "private_key_id": config("GOOGLE_CLOUD_PRIVATE_KEY_ID"),
-    "private_key": _normalize_private_key(config("GOOGLE_CLOUD_PRIVATE_KEY")),
-    "client_email": config("GOOGLE_CLOUD_CLIENT_EMAIL"),
-    "client_id": config("GOOGLE_CLOUD_CLIENT_ID"),
-    "auth_uri": config("GOOGLE_CLOUD_AUTH_URI", default="https://accounts.google.com/o/oauth2/auth"),
-    "token_uri": config("GOOGLE_CLOUD_TOKEN_URI", default="https://oauth2.googleapis.com/token"),
-    "auth_provider_x509_cert_url": config("GOOGLE_CLOUD_AUTH_PROVIDER_X509_CERT_URL", default="https://www.googleapis.com/oauth2/v1/certs"),
-    "client_x509_cert_url": config("GOOGLE_CLOUD_CLIENT_X509_CERT_URL"),
-    "universe_domain": config("GOOGLE_CLOUD_UNIVERSE_DOMAIN", default="googleapis.com")
-})
+if not USE_LOCAL_MEDIA:
+    GS_CREDENTIALS = service_account.Credentials.from_service_account_info({
+        "type": config("GOOGLE_CLOUD_TYPE", default="service_account"),
+        "project_id": config("GOOGLE_CLOUD_PROJECT_ID"),
+        "private_key_id": config("GOOGLE_CLOUD_PRIVATE_KEY_ID"),
+        "private_key": _normalize_private_key(config("GOOGLE_CLOUD_PRIVATE_KEY")),
+        "client_email": config("GOOGLE_CLOUD_CLIENT_EMAIL"),
+        "client_id": config("GOOGLE_CLOUD_CLIENT_ID"),
+        "auth_uri": config("GOOGLE_CLOUD_AUTH_URI", default="https://accounts.google.com/o/oauth2/auth"),
+        "token_uri": config("GOOGLE_CLOUD_TOKEN_URI", default="https://oauth2.googleapis.com/token"),
+        "auth_provider_x509_cert_url": config("GOOGLE_CLOUD_AUTH_PROVIDER_X509_CERT_URL", default="https://www.googleapis.com/oauth2/v1/certs"),
+        "client_x509_cert_url": config("GOOGLE_CLOUD_CLIENT_X509_CERT_URL"),
+        "universe_domain": config("GOOGLE_CLOUD_UNIVERSE_DOMAIN", default="googleapis.com")
+    })
 
 
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
 
 
-EMAIL_BACKEND = config('EMAIL_BACKEND')
-EMAIL_PORT = config('EMAIL_PORT')
+# SMTP email (same env variable names as before; values are now cast properly
+# so that e.g. EMAIL_USE_SSL=False really means "off").
+EMAIL_BACKEND = config('EMAIL_BACKEND', default='django.core.mail.backends.smtp.EmailBackend')
 EMAIL_HOST = config('EMAIL_HOST')
+EMAIL_PORT = config('EMAIL_PORT', cast=int)
 EMAIL_HOST_USER = config('EMAIL_HOST_USER')
 EMAIL_HOST_PASSWORD = config('EMAIL_HOST_PASSWORD')
-DEFAULT_FROM_EMAIL = config('ADMIN_EMAIL')
-EMAIL_USE_SSL = config('EMAIL_USE_SSL')
+EMAIL_USE_SSL = config('EMAIL_USE_SSL', default=False, cast=bool)   # port 465
+EMAIL_USE_TLS = config('EMAIL_USE_TLS', default=False, cast=bool)   # port 587
+EMAIL_TIMEOUT = config('EMAIL_TIMEOUT', default=20, cast=int)
 ADMIN_EMAIL = config('ADMIN_EMAIL')
+# Optional: a display name, e.g. "Kasi Algorithms <hello@kasialgorithms.co.za>"
+DEFAULT_FROM_EMAIL = config('DEFAULT_FROM_EMAIL', default=ADMIN_EMAIL)
+SERVER_EMAIL = DEFAULT_FROM_EMAIL
+# Where portfolio "Get in touch" messages go (defaults to ADMIN_EMAIL).
+CONTACT_EMAIL = config('CONTACT_EMAIL', default=ADMIN_EMAIL)
+# Public site address used for links and the logo inside emails.
+SITE_URL = config('SITE_URL', default='https://kasialgorithms.co.za')
 
 
 SILENCED_SYSTEM_CHECKS = config('SILENCED_SYSTEM_CHECKS', cast=Csv())

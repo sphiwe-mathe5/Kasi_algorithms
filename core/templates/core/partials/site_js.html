@@ -1,0 +1,42 @@
+<script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Scroll reveals
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, { threshold: 0.1 });
+        document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+        // Navbar scrolled state
+        const navbar = document.getElementById('navbar');
+        const onScroll = () => navbar && navbar.classList.toggle('scrolled', window.scrollY > 50);
+        window.addEventListener('scroll', onScroll, { passive: true });
+        onScroll();
+
+        // Mobile menu
+        const toggle = document.getElementById('nav-toggle');
+        if (toggle && navbar) {
+            toggle.addEventListener('click', () => {
+                const open = navbar.classList.toggle('menu-open');
+                toggle.setAttribute('aria-expanded', open);
+                toggle.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+            });
+            document.querySelectorAll('#nav-links a').forEach(a => a.addEventListener('click', () => {
+                navbar.classList.remove('menu-open');
+                toggle.setAttribute('aria-expanded', 'false');
+            }));
+        }
+
+        // Back to top
+        const topBtn = document.getElementById('scrollToTop');
+        if (topBtn) topBtn.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+        // Flash messages
+        const toast = document.getElementById('notification');
+        if (toast) setTimeout(() => toast.classList.add('toast-hide'), 5000);
+    });
+</script>

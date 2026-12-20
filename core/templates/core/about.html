@@ -4,6 +4,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kasi Algorithms empowers communities through technology: custom software, AI and digital transformation built in South Africa.">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Premium Stylesheet -->
@@ -13,23 +14,8 @@
 </head>
 <body>
 
-    <!-- Modern Navbar -->
-    <nav class="navbar-modern" id="navbar">
-        <div class="container nav-container">
-            <a href="{% url 'index' %}" class="nav-brand">
-                <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" class="nav-logo" style="height: 40px; filter: none;">
-            </a>
-            <ul class="nav-links">
-                <li><a href="{% url 'about' %}" style="color: var(--text-main);">Company</a></li>
-                <li><a href="{% url 'index' %}#services">Services</a></li>
-                <li><a href="{% url 'index' %}#case-studies">Case Studies</a></li>
-                <li><a href="mailto:kasialgorithms@gmail.com">Contact</a></li>
-                {% if user.is_authenticated %}
-                <li><a href="{% url 'user-posts' user.username %}" style="color: var(--secondary); font-weight: 600;">Profile</a></li>
-                {% endif %}
-            </ul>
-        </div>
-    </nav>
+    {% include 'core/partials/navbar.html' with active='about' %}
+    {% include 'core/partials/messages.html' %}
 
     <!-- Hero Section -->
     <section class="hero" style="min-height: 60vh; padding-top: 150px; align-items: flex-start;">
@@ -64,14 +50,16 @@
         <div class="container">
             <div class="grid grid-2 reveal" style="align-items: center; gap: 4rem;">
                 <div>
-                    <h2 class="text-gradient-brand">Executive Summary</h2>
+                    <span class="eyebrow">Who we are</span>
+                    <h2>Executive summary</h2>
                     <p style="color: var(--text-muted); font-size: 1.1rem; margin-bottom: 1.5rem;">Kasi Algorithms Solutions was founded with the belief that technology is the ultimate equalizer and tool for solving systemic problems.</p>
                     <p style="color: var(--text-muted); font-size: 1.1rem;">From improving local business management to bridging gaps in education and logistics, we harness the power of modern engineering to build custom software, developer platforms, and business logic that accelerates growth.</p>
                 </div>
                 <div>
-                    <!-- Replace with abstract premium graphic -->
-                    <div style="background: var(--surface-elevated); border: 1px solid var(--border); border-radius: var(--border-radius-lg); height: 400px; width: 100%; display: flex; align-items: center; justify-content: center;">
-                        <i class="fas fa-network-wired" style="font-size: 5rem; color: var(--secondary); opacity: 0.8;"></i>
+                    <div class="feature-panel">
+                        <div class="feature-panel-item"><i class="fas fa-bullseye"></i><div><strong>Problem first</strong><span>We start from real operational challenges, not technology trends.</span></div></div>
+                        <div class="feature-panel-item"><i class="fas fa-shield-alt"></i><div><strong>Built to last</strong><span>Secure, maintainable systems designed for growth.</span></div></div>
+                        <div class="feature-panel-item"><i class="fas fa-hands-helping"></i><div><strong>Community driven</strong><span>Upskilling local talent through every project we deliver.</span></div></div>
                     </div>
                 </div>
             </div>
@@ -81,7 +69,10 @@
     <!-- Offerings -->
     <section class="section" style="background: var(--surface);">
         <div class="container">
-            <h2 class="text-gradient reveal" style="text-align: center; margin-bottom: 4rem;">Our Strategic Initiatives</h2>
+            <div class="section-head reveal">
+                <span class="eyebrow">What we're building</span>
+                <h2>Our strategic initiatives</h2>
+            </div>
             <div class="grid grid-3">
                 <div class="service-card reveal delay-1">
                     <div class="service-icon"><i class="fas fa-laptop-code"></i></div>
@@ -109,10 +100,11 @@
                 <div class="case-image" style="background: url('{% static 'images/devs.jpg' %}') center/cover no-repeat;">
                 </div>
                 <div class="case-content">
-                    <h3 class="text-gradient-brand">Collaboration & Developers</h3>
+                    <span class="eyebrow">Community</span>
+                    <h3>Collaboration &amp; developers</h3>
                     <p style="color: var(--text-muted); margin-bottom: 1.5rem;">We are building an ecosystem. Local developers can register on our platform to list their applications for enhanced visibility.</p>
                     <p style="color: var(--text-muted); margin-bottom: 2.5rem;">Even for non-technical individuals, if you have a revolutionary idea or a problem to solve, Kasi Algorithms is committed to helping you bring it to life.</p>
-                    <div style="display: flex; gap: 1rem;">
+                    <div class="btn-row">
                         <a href="{% url 'login' %}" class="btn btn-primary">Developer Sign In</a>
                         <a href="mailto:kasialgorithms@gmail.com" class="btn btn-secondary">Have an Idea?</a>
                     </div>
@@ -121,109 +113,23 @@
         </div>
     </section>
 
-    <!-- Team Section -->
-    <section class="section" id="team">
+    <!-- Founder -->
+    <section class="section" id="founder">
         <div class="container">
-            <h2 class="text-gradient reveal" style="text-align: center; margin-bottom: 4rem;">Meet Our Engineers</h2>
-            <div class="grid grid-3">
-                <!-- Team Member 1 -->
-                <div class="service-card reveal delay-1" style="text-align: center; padding: 3rem 2rem;">
-                    <img src="{% static 'images/boitumelo.jpeg' %}" alt="Boitumelo" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 2px solid var(--border);">
-                    <h4>Boitumelo Matabane</h4>
-                    <p style="color: var(--secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Software Engineer</p>
-                </div>
-                <!-- Team Member 2 -->
-                <div class="service-card reveal delay-2" style="text-align: center; padding: 3rem 2rem;">
-                    <img src="{% static 'images/nazire.jpeg' %}" alt="Nazire" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 2px solid var(--border);">
-                    <h4>Nazire Mathe</h4>
-                    <p style="color: var(--secondary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Software Engineer</p>
-                </div>
-                <!-- Team Member 3 -->
-                <div class="service-card reveal delay-3" style="text-align: center; padding: 3rem 2rem;">
-                    <img src="{% static 'images/mgibaba.jpeg' %}" alt="Gift" style="width: 120px; height: 120px; border-radius: 50%; object-fit: cover; margin: 0 auto 1.5rem; border: 2px solid var(--border);">
-                    <h4>Gift Legodi</h4>
-                    <p style="color: var(--primary); font-size: 0.9rem; text-transform: uppercase; letter-spacing: 1px;">Software Engineer</p>
+            <div class="founder-card reveal">
+                <img src="{% static 'images/nazire.jpeg' %}" alt="Nazire Mathe, founder of Kasi Algorithms" class="founder-photo">
+                <div class="founder-body">
+                    <span class="eyebrow">Leadership</span>
+                    <h2>Meet our founder</h2>
+                    <p class="section-text">Kasi Algorithms was founded by Nazire Mathe, a full stack developer and AI engineer who leads our engineering and product direction, with a focus on building intelligent, scalable and secure solutions for businesses and communities.</p>
+                    <a href="{% url 'nazire' %}" class="btn btn-primary btn-sm">View founder profile <i class="fas fa-arrow-right"></i></a>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Modern Footer -->
-    <footer class="footer-modern">
-        <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col" style="grid-column: span 2;">
-                    <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" style="height: 40px; filter: none; margin-bottom: 1.5rem;">
-                    <p style="color: var(--text-muted); max-width: 400px; margin-bottom: 2rem;">Architecting the future of African enterprise through rigorous software engineering, artificial intelligence, and digital transformation.</p>
-                    <div style="display: flex; gap: 1rem;">
-                        <a href="https://www.linkedin.com/company/109209189/" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.facebook.com/profile.php?id=61561356537135&mibextid=LQQJ4d" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/kasialgorithms/profilecard/?igsh=MTVzYXJpMzhnZWJ5bg==" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h5>Services</h5>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'index' %}#services">Software Engineering</a></li>
-                        <li><a href="{% url 'index' %}#services">AI Automation</a></li>
-                        <li><a href="{% url 'index' %}#services">Digital Transformation</a></li>
-                        <li><a href="{% url 'index' %}#services">Growth Platforms</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h5>Company</h5>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'about' %}">About Us</a></li>
-                        <li><a href="mailto:kasialgorithms@gmail.com">Contact</a></li>
-                        <li><a href="{% url 'terms' %}#terms">Terms & Conditions</a></li>
-                        <li><a href="{% url 'terms' %}#privacy">Privacy Policy</a></li>
-                    </ul>
-                </div>
-            </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Kasi Algorithms. All rights reserved.</p>
-                <button id="scrollToTop" style="background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;">
-                    Back to top <i class="fas fa-arrow-up"></i>
-                </button>
-            </div>
-        </div>
-    </footer>
-
-    <!-- Intersection Observer & Interactions -->
-    <script>
-        document.addEventListener('DOMContentLoaded', () => {
-            // Scroll Reveals
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-            // Navbar Scrolled State
-            const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            });
-
-            // Scroll to Top
-            document.getElementById('scrollToTop').addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-        });
-    </script>
+    {% include 'core/partials/footer.html' %}
+    {% include 'core/partials/site_js.html' %}
 </body>
 </html>
+

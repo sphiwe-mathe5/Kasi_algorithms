@@ -1,14 +1,19 @@
 from django.shortcuts import render, redirect, get_object_or_404
 from django.contrib.auth.models import User
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
-from django.core.mail import send_mail
 from django.conf import settings
 from django.contrib import messages
-from django.core.mail import send_mail, EmailMessage
-from django.core.mail import EmailMultiAlternatives
+from django.core.exceptions import ValidationError
+from django.core.validators import validate_email
+from emails.services import send_one_branded
 from django.template.loader import render_to_string
 from .models import Post
-from .forms import PostForm
+from .forms import PostForm, ContactForm
+from .models import ContactMessage
+from django.core.cache import cache
+import logging
+
+logger = logging.getLogger(__name__)
 from django.urls import reverse
 import random
 
@@ -169,40 +174,103 @@ def terms(request):
 
 
 
+CONTACT_LIMIT_PER_HOUR = 5
+
+
+def _client_ip(request):
+    forwarded = request.META.get('HTTP_X_FORWARDED_FOR', '')
+    return forwarded.split(',')[0].strip() if forwarded else request.META.get('REMOTE_ADDR', '')
+
+
 def nazire(request):
-    return render(request, 'core/nazire.html')
+    """Founder portfolio page with a working "Get in touch" form."""
+    if request.method == 'POST':
+        form = ContactForm(request.POST)
+        if form.is_valid():
+            data = form.cleaned_data
+            if data['website']:
+                # Honeypot was filled in: almost certainly a bot. Pretend it worked.
+                messages.success(request, "Thanks! Your message has been sent.")
+                return redirect(reverse('nazire') + '#contact')
+
+            key = f"contact-form:{_client_ip(request)}"
+            sent_count = cache.get(key, 0)
+            if sent_count >= CONTACT_LIMIT_PER_HOUR:
+                messages.error(request, "You've sent a few messages already. Please try again in an hour, or email me directly.")
+                return redirect(reverse('nazire') + '#contact')
+            cache.set(key, sent_count + 1, 60 * 60)
+
+            contact = ContactMessage.objects.create(
+                name=data['name'], email=data['email'],
+                subject=data['subject'], message=data['message'],
+            )
+            try:
+                send_one_branded(
+                    to=settings.CONTACT_EMAIL,
+                    subject=f"Portfolio enquiry: {data['subject'] or 'New message'} (from {data['name']})",
+                    preheader=data['message'][:100],
+                    heading='New message from your portfolio',
+                    message=(f"Name: {data['name']}\nEmail: {data['email']}\n"
+                             f"Subject: {data['subject'] or '-'}\n\n{data['message']}\n\n"
+                             "Reply to this email to answer them directly."),
+                    reply_to=[data['email']],
+                    signature='Your website',
+                    request=request,
+                )
+                contact.email_sent = True
+                contact.save(update_fields=['email_sent'])
+            except Exception:
+                # The message is already saved, so the visitor still gets a success
+                # message; it can be read in the admin under "Contact messages".
+                logger.exception('Could not email contact message %s', contact.pk)
+
+            messages.success(request, "Thanks! Your message has been sent. I'll get back to you soon.")
+            return redirect(reverse('nazire') + '#contact')
+    else:
+        form = ContactForm()
+    return render(request, 'core/nazire.html', {'form': form})
     
 def enquire(request):
     if request.method == 'POST':
-        email = request.POST.get('email')
+        email = (request.POST.get('email') or '').strip()
+        try:
+            validate_email(email)
+        except ValidationError:
+            messages.error(request, 'Please enter a valid email address.')
+            return redirect('index')
 
-        email_message = EmailMessage(
-            subject='New Subscription from',
-            body=f'Email: {email}',
-            from_email=settings.ADMIN_EMAIL,  
-            to=[settings.ADMIN_EMAIL],
-            reply_to=[email],  
-        )
-        email_message.send(fail_silently=False)
+        try:
+            send_one_branded(
+                to=settings.ADMIN_EMAIL,
+                subject=f'New subscriber: {email}',
+                heading='New newsletter subscriber',
+                message=f'{email} just subscribed on the website.',
+                reply_to=[email],
+                signature='Your website',
+                request=request,
+            )
+            send_one_branded(
+                to=email,
+                subject="You're subscribed to Kasi Algorithms",
+                preheader='Thanks for subscribing. Here is what to expect.',
+                heading="You're on the list!",
+                greeting='Hi there,',
+                message=('Thank you for subscribing to Kasi Algorithms.\n\n'
+                         "We'll keep you posted on new products, insights on AI and software, "
+                         "and what we're building for African businesses and communities."),
+                button_text='Visit our website',
+                button_url=settings.SITE_URL,
+                request=request,
+            )
+        except Exception:
+            logger.exception('Could not send subscription emails for %s', email)
+            messages.error(request, "We couldn't send your confirmation email right now. Please try again later.")
+            return redirect('index')
 
-        html_content = render_to_string('emails/subscribe.html', {'email': email})
-
-        confirmation_email = EmailMultiAlternatives(
-            subject="Subscription Confirmation", 
-            body='', 
-            from_email=settings.ADMIN_EMAIL,  
-            to=[email],  
-        )
-        confirmation_email.attach_alternative(html_content, "text/html") 
-
-
-        confirmation_email.send(fail_silently=False)
-
-        messages.success(request, 'Thank you for Subscribing, a confirmation email has been sent!')
+        messages.success(request, 'Thank you for subscribing, a confirmation email has been sent!')
         return redirect('index')
 
     return redirect('index')
-
 
 
 def optout(request):
@@ -214,25 +282,22 @@ def optout(request):
         message = request.POST.get('message')
 
         
-        email_subject = 'New Inquiry from {}'.format(first_name + ' ' + last_name)
-        email_message = f'''
-        You have received a new message from {first_name} {last_name}.
-        
-        Email: {email}
-        Phone: {phone_number}
-        
-        Message:
-        {message}
-        '''
-
-        # Send the email
-        send_mail(
-            subject=email_subject,
-            message=email_message,
-            from_email=settings.DEFAULT_FROM_EMAIL,
-            recipient_list=[settings.ADMIN_EMAIL],
-            fail_silently=False,
-        )
+        full_name = f"{first_name or ''} {last_name or ''}".strip()
+        try:
+            send_one_branded(
+                to=settings.ADMIN_EMAIL,
+                subject=f'New enquiry from {full_name}',
+                heading='New enquiry from the website',
+                message=(f"Name: {full_name}\nEmail: {email}\nPhone: {phone_number or '-'}\n\n{message or ''}\n\n"
+                         "Reply to this email to answer them directly."),
+                reply_to=[email] if email else None,
+                signature='Your website',
+                request=request,
+            )
+        except Exception:
+            logger.exception('Could not email enquiry from %s', email)
+            messages.error(request, "We couldn't send your enquiry right now. Please email us directly.")
+            return redirect('index')
 
         # Notify the user
         messages.success(request, 'Your enquiry has been received. We will send you an email soon.')

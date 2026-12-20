@@ -1,0 +1,161 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{% static 'css/premium.css' %}">
+    <link rel="icon" href="{% static 'images/KasiAlgo2.png' %}">
+    <title>Compose email | Kasi Algorithms</title>
+    <style>
+        body { background: var(--surface); }
+        .compose-wrap { max-width: 1280px; margin: 0 auto; padding: 32px 24px 64px; }
+        .compose-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 28px; }
+        .compose-top img { height: 36px; }
+        .compose-top a.back { color: var(--text-muted); font-size: 14px; }
+        h1.compose-title { font-size: 28px; font-weight: 800; color: var(--secondary); margin-bottom: 4px; }
+        .sub { color: var(--text-muted); margin-bottom: 24px; }
+        .compose-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 24px; align-items: start; }
+        @media (max-width: 960px) { .compose-grid { grid-template-columns: 1fr; } }
+        .card { background: #fff; border: 1px solid var(--border); border-radius: var(--border-radius); padding: 24px; }
+        .card h2 { font-size: 16px; font-weight: 700; color: var(--secondary); margin-bottom: 16px; }
+        .field { margin-bottom: 16px; }
+        .field label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+        .field input[type=text], .field input[type=url], .field input[type=email], .field textarea {
+            width: 100%; padding: 10px 12px; border: 1px solid var(--border); border-radius: 8px;
+            font: inherit; font-size: 15px; background: #fff; color: var(--text-main);
+        }
+        .field textarea { resize: vertical; }
+        .field input:focus, .field textarea:focus { outline: 2px solid var(--primary); border-color: var(--primary); }
+        .field .help { font-size: 12px; color: var(--text-muted); margin-top: 4px; }
+        .field .err { font-size: 13px; color: #c0392b; margin-top: 4px; }
+        .check { display: flex; gap: 8px; align-items: center; font-size: 14px; margin-bottom: 16px; }
+        .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+        .actions { display: flex; gap: 12px; margin-top: 8px; }
+        .btn { border: 0; border-radius: 10px; padding: 12px 22px; font: inherit; font-weight: 700; cursor: pointer; }
+        .btn-secondary { background: #fff; color: var(--secondary); border: 1px solid var(--secondary); }
+        .btn-primary { background: var(--accent); color: #fff; }
+        .btn:disabled { opacity: .6; cursor: wait; }
+        .alert { padding: 12px 16px; border-radius: 8px; margin-bottom: 16px; font-size: 14px; }
+        .alert-success { background: #e8f7ee; color: #1e6b3a; }
+        .alert-error { background: #fdecea; color: #a12a1e; }
+        .preview-frame { width: 100%; height: 720px; border: 1px solid var(--border); border-radius: 8px; background: #f4f6fb; }
+        .preview-empty { color: var(--text-muted); font-size: 14px; padding: 48px 12px; text-align: center; }
+        .recent { margin-top: 24px; }
+        .recent table { width: 100%; border-collapse: collapse; font-size: 14px; }
+        .recent th, .recent td { text-align: left; padding: 8px; border-bottom: 1px solid var(--border); }
+        .badge { font-size: 12px; font-weight: 700; padding: 2px 8px; border-radius: 99px; }
+        .badge-sent { background: #e8f7ee; color: #1e6b3a; }
+        .badge-failed { background: #fdecea; color: #a12a1e; }
+    </style>
+</head>
+<body>
+<div class="compose-wrap">
+    <div class="compose-top">
+        <a href="{% url 'index' %}"><img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms"></a>
+        <a class="back" href="{% url 'index' %}">← Back to site</a>
+    </div>
+
+    <h1 class="compose-title">Compose email</h1>
+    <p class="sub">Write your message, preview it in the branded template, then send it through the mail server.</p>
+
+    {% for message in messages %}
+        <div class="alert {% if message.tags == 'error' %}alert-error{% else %}alert-success{% endif %}">{{ message }}</div>
+    {% endfor %}
+
+    <div class="compose-grid">
+        <form method="post" class="card" id="compose-form" novalidate>
+            {% csrf_token %}
+            {% if form.non_field_errors %}<div class="alert alert-error">{{ form.non_field_errors|join:" " }}</div>{% endif %}
+
+            <h2>Recipients</h2>
+            <div class="field">
+                <label for="{{ form.recipients.id_for_label }}">To</label>
+                {{ form.recipients }}
+                <div class="help">{{ form.recipients.help_text }}</div>
+                {% for e in form.recipients.errors %}<div class="err">{{ e }}</div>{% endfor %}
+            </div>
+            <label class="check">{{ form.send_to_all_users }} {{ form.send_to_all_users.label }}</label>
+
+            <h2>Message</h2>
+            {% for field in form %}
+                {% if field.name != 'recipients' and field.name != 'send_to_all_users' and field.name != 'button_text' and field.name != 'button_url' %}
+                <div class="field">
+                    <label for="{{ field.id_for_label }}">{{ field.label }}{% if field.field.required %} *{% endif %}</label>
+                    {{ field }}
+                    {% if field.help_text %}<div class="help">{{ field.help_text }}</div>{% endif %}
+                    {% for e in field.errors %}<div class="err">{{ e }}</div>{% endfor %}
+                </div>
+                {% endif %}
+            {% endfor %}
+
+            <div class="row-2">
+                <div class="field">
+                    <label for="{{ form.button_text.id_for_label }}">Button text</label>
+                    {{ form.button_text }}
+                    {% for e in form.button_text.errors %}<div class="err">{{ e }}</div>{% endfor %}
+                </div>
+                <div class="field">
+                    <label for="{{ form.button_url.id_for_label }}">Button link</label>
+                    {{ form.button_url }}
+                    {% for e in form.button_url.errors %}<div class="err">{{ e }}</div>{% endfor %}
+                </div>
+            </div>
+
+            <div class="actions">
+                <button type="submit" name="action" value="preview" class="btn btn-secondary">Preview</button>
+                <button type="submit" name="action" value="send" class="btn btn-primary" id="send-btn">Send email</button>
+            </div>
+        </form>
+
+        <div>
+            <div class="card">
+                <h2>Preview{% if recipient_count is not None %} · {{ recipient_count }} recipient{{ recipient_count|pluralize }}{% endif %}</h2>
+                {% if preview_html %}
+                    <iframe class="preview-frame" title="Email preview" sandbox srcdoc="{{ preview_html|force_escape }}"></iframe>
+                {% else %}
+                    <div class="preview-empty">Click <strong>Preview</strong> to see your email in the branded template.</div>
+                {% endif %}
+            </div>
+
+            <div class="card recent">
+                <h2>Recently sent</h2>
+                {% if recent %}
+                <table>
+                    <thead><tr><th>To</th><th>Subject</th><th>When</th><th></th></tr></thead>
+                    <tbody>
+                    {% for e in recent %}
+                        <tr title="{{ e.error }}">
+                            <td>{{ e.recipient }}</td>
+                            <td>{{ e.subject|truncatechars:40 }}</td>
+                            <td>{{ e.sent_at|date:"j M, H:i" }}</td>
+                            <td><span class="badge badge-{{ e.status }}">{{ e.get_status_display }}</span></td>
+                        </tr>
+                    {% endfor %}
+                    </tbody>
+                </table>
+                {% else %}
+                    <p class="preview-empty" style="padding:12px 0;">Nothing sent yet.</p>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+    document.getElementById('compose-form').addEventListener('submit', function (e) {
+        if (e.submitter && e.submitter.value === 'send') {
+            var all = document.getElementById('id_send_to_all_users').checked;
+            if (!confirm(all ? 'Send this email to every registered user?' : 'Send this email now?')) {
+                e.preventDefault();
+                return;
+            }
+            e.submitter.disabled = true;
+            e.submitter.textContent = 'Sending…';
+            var hidden = document.createElement('input');
+            hidden.type = 'hidden'; hidden.name = 'action'; hidden.value = 'send';
+            this.appendChild(hidden);
+        }
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,9 @@
+{% if form.non_field_errors %}<div class="auth-alert auth-alert-error">{% for e in form.non_field_errors %}{{ e }}{% if not forloop.last %}<br>{% endif %}{% endfor %}</div>{% endif %}
+{% for field in form %}
+<div class="auth-field">
+    <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+    {{ field }}
+    {% if field.help_text %}<div class="auth-help">{{ field.help_text|safe }}</div>{% endif %}
+    {% for e in field.errors %}<div class="auth-error">{{ e }}</div>{% endfor %}
+</div>
+{% endfor %}

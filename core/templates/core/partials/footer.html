@@ -1,0 +1,46 @@
+{% load static %}
+<footer class="footer-modern">
+    <div class="container">
+        <div class="footer-grid">
+            <div class="footer-col footer-brand">
+                <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" class="footer-logo">
+                <p>Architecting the future of African enterprise through rigorous software engineering, artificial intelligence, and digital transformation.</p>
+                <div class="footer-social">
+                    <a href="https://www.linkedin.com/company/109209189/" target="_blank" rel="noopener" aria-label="LinkedIn"><i class="fab fa-linkedin-in"></i></a>
+                    <a href="https://www.facebook.com/profile.php?id=61561356537135&mibextid=LQQJ4d" target="_blank" rel="noopener" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                    <a href="https://www.instagram.com/kasialgorithms/profilecard/?igsh=MTVzYXJpMzhnZWJ5bg==" target="_blank" rel="noopener" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+                </div>
+            </div>
+            <div class="footer-col">
+                <h5>Services</h5>
+                <ul class="footer-links">
+                    <li><a href="{% url 'index' %}#services">Software Engineering</a></li>
+                    <li><a href="{% url 'index' %}#services">AI Automation</a></li>
+                    <li><a href="{% url 'index' %}#services">Digital Transformation</a></li>
+                    <li><a href="{% url 'index' %}#services">Growth Platforms</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Company</h5>
+                <ul class="footer-links">
+                    <li><a href="{% url 'about' %}">About Us</a></li>
+                    <li><a href="{% url 'nazire' %}">Our Founder</a></li>
+                    <li><a href="{% url 'index' %}#portfolio">Portfolio</a></li>
+                    <li><a href="mailto:kasialgorithms@gmail.com">Contact</a></li>
+                </ul>
+            </div>
+            <div class="footer-col">
+                <h5>Legal</h5>
+                <ul class="footer-links">
+                    <li><a href="{% url 'terms' %}#terms">Terms &amp; Conditions</a></li>
+                    <li><a href="{% url 'terms' %}#privacy">Privacy Policy</a></li>
+                    <li><a href="{% url 'login' %}">Developer Sign In</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; {% now "Y" %} Kasi Algorithms. All rights reserved.</p>
+            <button id="scrollToTop" class="footer-top-btn" type="button">Back to top <i class="fas fa-arrow-up"></i></button>
+        </div>
+    </div>
+</footer>

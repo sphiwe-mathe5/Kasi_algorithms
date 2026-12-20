@@ -4,6 +4,8 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kasi Algorithms is a digital transformation and AI solutions partner. We engineer custom software, AI automation and growth platforms for businesses, enterprises and education.">
+    <meta name="theme-color" content="#000c66">
     <!-- Font Awesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
     <!-- Premium Stylesheet -->
@@ -13,34 +15,8 @@
 </head>
 <body>
 
-    <!-- Modern Navbar -->
-    <nav class="navbar-modern" id="navbar">
-        <div class="container nav-container" style="justify-content: center; position: relative;">
-            <a href="{% url 'index' %}" class="nav-brand" style="position: absolute; left: 2rem;">
-                <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" class="nav-logo" style="height: 35px;">
-            </a>
-            <ul class="nav-links">
-                <li><a href="{% url 'about' %}">Company</a></li>
-                <li><a href="#services">Services</a></li>
-                <li><a href="#portfolio">Portfolio</a></li>
-                <li><a href="mailto:kasialgorithms@gmail.com">Contact</a></li>
-            </ul>
-            <div style="position: absolute; right: 2rem;">
-                {% if user.is_authenticated %}
-                <a href="{% url 'user-posts' user.username %}" class="btn btn-primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;">Profile</a>
-                {% endif %}
-            </div>
-        </div>
-    </nav>
-
-    {% if messages %}
-    <div style="position:fixed; top:80px; left:50%; transform:translateX(-50%); z-index:2000; background:var(--surface-elevated); padding:1rem 2rem; border-radius:100px; border:1px solid var(--border);" id="notification">
-        {% for message in messages %}
-            <p style="margin:0; font-size:0.9rem; color:var(--text-main);">{{ message }}</p>
-        {% endfor %}
-    </div>
-    <script>setTimeout(() => document.getElementById('notification').style.display='none', 5000);</script>
-    {% endif %}
+    {% include 'core/partials/navbar.html' %}
+    {% include 'core/partials/messages.html' %}
 
     <!-- Hero Section -->
     <section class="hero">
@@ -64,260 +40,226 @@
         </div>
     </section>
 
-    <!-- Software Portfolio Carousel (Moved right after landing page) -->
+    <!-- Portfolio -->
     <section class="section" id="portfolio" style="overflow: hidden; background: var(--surface);">
         <div class="container">
             <div class="carousel-header reveal">
                 <div class="carousel-title">
-                    <h2 class="text-gradient-brand">Built for the modern enterprise</h2>
+                    <span class="eyebrow">Selected work</span>
+                    <h2>Built for the modern enterprise</h2>
                 </div>
                 <div class="carousel-desc">
                     <p>Kasi Algorithms is engineered for scalability and trust. Whether you're a startup needing an MVP or a large enterprise modernizing your infrastructure, we build software that performs.</p>
+                    <div class="carousel-controls">
+                        <button class="carousel-btn" id="prevBtn" aria-label="Previous project"><i class="fas fa-arrow-left"></i></button>
+                        <button class="carousel-btn" id="nextBtn" aria-label="Next project"><i class="fas fa-arrow-right"></i></button>
+                    </div>
                 </div>
-            </div>
-            
-            <div class="carousel-controls reveal">
-                <button class="carousel-btn" id="prevBtn"><i class="fas fa-chevron-left"></i></button>
-                <button class="carousel-btn" id="nextBtn"><i class="fas fa-chevron-right"></i></button>
             </div>
 
             <div class="carousel-track reveal delay-1" id="sliderTrack">
-                <!-- Slide 1: Medoryn -->
-                <div class="carousel-card">
-                    <div class="carousel-image" style="background: url('{% static 'images/medoryn.png' %}') center/cover no-repeat; background-color: #eaeaea;"></div>
+                <article class="carousel-card">
+                    <div class="carousel-image" style="background-image: url('{% static 'images/medoryn.png' %}');"></div>
                     <div class="carousel-content">
+                        <span class="carousel-tag">Healthcare</span>
                         <h3>Luneva</h3>
-                        <p style="margin-bottom: 1.5rem; max-width: 600px; color: rgba(255,255,255,0.9);">A healthcare inventory management platform for clinics to track stock, monitor expiry dates, and improve accountability while reducing waste.</p>
-                        <a href="https://luneva.vercel.app/" class="btn btn-primary" style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Project <i class="fas fa-arrow-right"></i></a>
+                        <p>A healthcare inventory management platform for clinics to track stock, monitor expiry dates, and improve accountability while reducing waste.</p>
                     </div>
-                </div>
+                </article>
 
-                <!-- Slide 2: CSHAW Hub -->
-                <div class="carousel-card">
-                    <div class="carousel-image" style="background: url('{% static 'images/cshaw.png' %}') center/cover no-repeat; background-color: #eaeaea;"></div>
+                <article class="carousel-card">
+                    <div class="carousel-image" style="background-image: url('{% static 'images/cshaw.png' %}');"></div>
                     <div class="carousel-content">
+                        <span class="carousel-tag">Education</span>
                         <h3>CSHAW Hub</h3>
-                        <p style="margin-bottom: 1.5rem; max-width: 600px; color: rgba(255,255,255,0.9);">A centralized volunteer management platform for tracking hours, event participation, and streamlining campus engagement.</p>
-                        <a href="https://cshaw.co.za/" class="btn btn-primary" style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Project <i class="fas fa-arrow-right"></i></a>
+                        <p>A centralized volunteer management platform for tracking hours, event participation, and streamlining campus engagement.</p>
                     </div>
-                </div>
-                
-                <!-- Slide 3: Kasi Ledger -->
-                <div class="carousel-card">
-                    <div class="carousel-image" style="background: url('{% static 'images/kasiledger.png' %}') center/cover no-repeat; background-color: #eaeaea;"></div>
-                    <div class="carousel-content">
-                        <h3>Kasi Ledger</h3>
-                        <p style="margin-bottom: 1.5rem; max-width: 600px; color: rgba(255,255,255,0.9);">An all-in-one business management tool for township enterprises, combining inventory, sales tracking, and AI-powered financial insights.</p>
-                        <a href="https://kasiledger.com/" class="btn btn-primary" style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Project <i class="fas fa-arrow-right"></i></a>
-                    </div>
-                </div>
+                </article>
 
-                <!-- Slide 4: My Birthday Moments -->
-                <div class="carousel-card">
-                    <div class="carousel-image" style="background: url('{% static 'images/birthday.png' %}') center/cover no-repeat; background-color: #eaeaea;"></div>
+                <article class="carousel-card">
+                    <div class="carousel-image" style="background-image: url('{% static 'images/kasiledger.png' %}');"></div>
                     <div class="carousel-content">
-                        <h3>My Birthday Moments</h3>
-                        <p style="margin-bottom: 1.5rem; max-width: 600px; color: rgba(255,255,255,0.9);">A permanent digital time capsule that reimagines birthday wishes, creating a dedicated celebratory space that unlocks on your special day.</p>
-                        <a href="https://mybirthdaymoments.com/" class="btn btn-primary" style="padding: 0.8rem 1.5rem; font-size: 0.9rem;">View Project <i class="fas fa-arrow-right"></i></a>
+                        <span class="carousel-tag">Small business</span>
+                        <h3>Kasi Ledger</h3>
+                        <p>An all-in-one business management tool for township enterprises, combining inventory, sales tracking, and AI-powered financial insights.</p>
                     </div>
-                </div>
+                </article>
+
+                <article class="carousel-card">
+                    <div class="carousel-image" style="background-image: url('{% static 'images/birthday.png' %}');"></div>
+                    <div class="carousel-content">
+                        <span class="carousel-tag">Consumer</span>
+                        <h3>My Birthday Moments</h3>
+                        <p>A permanent digital time capsule that reimagines birthday wishes, creating a dedicated celebratory space that unlocks on your special day.</p>
+                    </div>
+                </article>
             </div>
         </div>
     </section>
 
-    <!-- Trust Building / Capabilities -->
+    <!-- Trust -->
     <section class="section" id="capabilities">
         <div class="container">
-            <div class="grid grid-2 reveal">
+            <div class="split reveal">
                 <div>
-                    <h2 class="text-gradient-brand">Trusted Technology Partner</h2>
-                    <p style="color: var(--text-muted); font-size: 1.1rem; max-width: 500px; margin-bottom: 2rem;">We don't just write code; we architect systems that scale. From complex enterprise integrations to AI-powered workflows, we bring Silicon Valley-grade engineering to your organization.</p>
+                    <span class="eyebrow">Why Kasi Algorithms</span>
+                    <h2>Trusted technology partner</h2>
+                    <p class="section-text">We don't just write code; we architect systems that scale. From complex enterprise integrations to AI-powered workflows, we bring world-class engineering to your organization.</p>
+                    <a href="{% url 'about' %}" class="link-arrow">More about us <i class="fas fa-arrow-right"></i></a>
                 </div>
-                <div class="trust-metrics">
-                    <div class="metric">
-                        <h4>99%</h4>
-                        <p>Uptime Reliability</p>
+                <div class="stat-grid">
+                    <div class="stat-card">
+                        <span class="stat-value">99%</span>
+                        <span class="stat-label">Uptime reliability</span>
                     </div>
-                    <div class="metric">
-                        <h4>100+</h4>
-                        <p>Systems Deployed</p>
+                    <div class="stat-card">
+                        <span class="stat-value">100+</span>
+                        <span class="stat-label">Systems deployed</span>
                     </div>
-                    <div class="metric">
-                        <h4>24/7</h4>
-                        <p>Enterprise Support</p>
+                    <div class="stat-card">
+                        <span class="stat-value">24/7</span>
+                        <span class="stat-label">Enterprise support</span>
                     </div>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Premium Service Pillars -->
+    <!-- Services -->
     <section class="section" id="services" style="background: var(--surface);">
         <div class="container">
-            <h2 class="text-gradient reveal" style="text-align: center; margin-bottom: 4rem;">Core Capabilities</h2>
-            
+            <div class="section-head reveal">
+                <span class="eyebrow">What we do</span>
+                <h2>Core capabilities</h2>
+                <p>End-to-end engineering, from the first workshop to production and beyond.</p>
+            </div>
+
             <div class="grid grid-2">
-                <!-- Custom Software -->
                 <div class="service-card reveal delay-1">
                     <div class="service-icon"><i class="fas fa-code"></i></div>
                     <h3>Custom Software Development</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Mission-critical web applications, internal business systems, secure client portals, and robust management platforms engineered to exact specifications.</p>
-                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem;">
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Enterprise Web Apps</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> SaaS Architecture</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Secure Portals</li>
+                    <p>Mission-critical web applications, internal business systems, secure client portals, and robust management platforms engineered to exact specifications.</p>
+                    <ul class="check-list">
+                        <li>Enterprise web apps</li>
+                        <li>SaaS architecture</li>
+                        <li>Secure portals</li>
                     </ul>
                 </div>
 
-                <!-- AI Solutions -->
                 <div class="service-card reveal delay-2">
                     <div class="service-icon"><i class="fas fa-brain"></i></div>
-                    <h3>AI Solutions & Automation</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Implement state-of-the-art artificial intelligence to automate workflows, process documents instantly, and deploy intelligent conversational agents.</p>
-                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem;">
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Intelligent Workflows</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Predictive Analytics</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Custom AI Assistants</li>
+                    <h3>AI Solutions &amp; Automation</h3>
+                    <p>Implement state-of-the-art artificial intelligence to automate workflows, process documents instantly, and deploy intelligent conversational agents.</p>
+                    <ul class="check-list">
+                        <li>Intelligent workflows</li>
+                        <li>Predictive analytics</li>
+                        <li>Custom AI assistants</li>
                     </ul>
                 </div>
 
-                <!-- Digital Transformation -->
                 <div class="service-card reveal delay-1">
                     <div class="service-icon"><i class="fas fa-network-wired"></i></div>
                     <h3>Digital Transformation</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Modernize legacy infrastructure. We migrate analog operations into scalable, data-driven digital ecosystems that reduce overhead and increase agility.</p>
-                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem;">
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Legacy Modernization</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Process Optimization</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Cloud Migration</li>
+                    <p>Modernize legacy infrastructure. We migrate analog operations into scalable, data-driven digital ecosystems that reduce overhead and increase agility.</p>
+                    <ul class="check-list">
+                        <li>Legacy modernization</li>
+                        <li>Process optimization</li>
+                        <li>Cloud migration</li>
                     </ul>
                 </div>
 
-                <!-- Marketing Systems -->
                 <div class="service-card reveal delay-2">
                     <div class="service-icon"><i class="fas fa-chart-line"></i></div>
-                    <h3>Marketing & Growth Platforms</h3>
-                    <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Data-centric platforms designed to capture leads, engage customers autonomously, and provide deep performance analytics for marketing teams.</p>
-                    <ul style="list-style: none; color: var(--text-muted); font-size: 0.9rem;">
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Lead Generation Systems</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Marketing Automation</li>
-                        <li style="margin-bottom: 0.5rem;"><i class="fas fa-check" style="color: var(--accent); margin-right: 0.5rem;"></i> Performance Analytics</li>
+                    <h3>Marketing &amp; Growth Platforms</h3>
+                    <p>Data-centric platforms designed to capture leads, engage customers autonomously, and provide deep performance analytics for marketing teams.</p>
+                    <ul class="check-list">
+                        <li>Lead generation systems</li>
+                        <li>Marketing automation</li>
+                        <li>Performance analytics</li>
                     </ul>
                 </div>
             </div>
         </div>
     </section>
 
-    <!-- Empty placeholder to replace old carousel location -->
-
-    <!-- Modern Footer -->
-    <footer class="footer-modern">
+    <!-- Process -->
+    <section class="section" id="process">
         <div class="container">
-            <div class="footer-grid">
-                <div class="footer-col" style="grid-column: span 2;">
-                    <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" style="height: 40px; margin-bottom: 1.5rem;">
-                    <p style="color: var(--text-muted); max-width: 400px; margin-bottom: 2rem;">Architecting the future of African enterprise through rigorous software engineering, artificial intelligence, and digital transformation.</p>
-                    <div style="display: flex; gap: 1rem;">
-                        <a href="https://www.linkedin.com/company/109209189/" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-linkedin"></i></a>
-                        <a href="https://www.facebook.com/profile.php?id=61561356537135&mibextid=LQQJ4d" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-facebook"></i></a>
-                        <a href="https://www.instagram.com/kasialgorithms/profilecard/?igsh=MTVzYXJpMzhnZWJ5bg==" target="_blank" style="color: var(--text-muted); font-size: 1.5rem;"><i class="fab fa-instagram"></i></a>
-                    </div>
-                </div>
-                <div class="footer-col">
-                    <h5>Services</h5>
-                    <ul class="footer-links">
-                        <li><a href="#services">Software Engineering</a></li>
-                        <li><a href="#services">AI Automation</a></li>
-                        <li><a href="#services">Digital Transformation</a></li>
-                        <li><a href="#services">Growth Platforms</a></li>
-                    </ul>
-                </div>
-                <div class="footer-col">
-                    <h5>Company</h5>
-                    <ul class="footer-links">
-                        <li><a href="{% url 'about' %}">About Us</a></li>
-                        <li><a href="mailto:kasialgorithms@gmail.com">Contact</a></li>
-                        <li><a href="{% url 'terms' %}#terms">Terms & Conditions</a></li>
-                        <li><a href="{% url 'terms' %}#privacy">Privacy Policy</a></li>
-                    </ul>
-                </div>
+            <div class="section-head reveal">
+                <span class="eyebrow">How we work</span>
+                <h2>A clear path from idea to impact</h2>
+                <p>A proven, transparent process that keeps you in control at every stage.</p>
             </div>
-            <div class="footer-bottom">
-                <p>&copy; 2026 Kasi Algorithms. All rights reserved.</p>
-                <button id="scrollToTop" style="background: none; border: none; color: var(--text-muted); cursor: pointer; display: flex; align-items: center; gap: 0.5rem; font-size: 0.9rem;">
-                    Back to top <i class="fas fa-arrow-up"></i>
-                </button>
+            <ol class="process-grid">
+                <li class="process-step reveal delay-1">
+                    <span class="process-num">01</span>
+                    <h4>Discover</h4>
+                    <p>We map your operations, goals and constraints to define the problem worth solving.</p>
+                </li>
+                <li class="process-step reveal delay-2">
+                    <span class="process-num">02</span>
+                    <h4>Design</h4>
+                    <p>Architecture, user experience and a delivery plan you can review before we build.</p>
+                </li>
+                <li class="process-step reveal delay-3">
+                    <span class="process-num">03</span>
+                    <h4>Build</h4>
+                    <p>Iterative delivery with regular demos, automated testing and security built in.</p>
+                </li>
+                <li class="process-step reveal delay-3">
+                    <span class="process-num">04</span>
+                    <h4>Support</h4>
+                    <p>Launch, monitoring and continuous improvement as your business grows.</p>
+                </li>
+            </ol>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta-band-wrap">
+        <div class="container">
+            <div class="cta-band reveal">
+                <div>
+                    <h2>Have a project in mind?</h2>
+                    <p>Tell us about the challenge you're facing and we'll show you how technology can solve it.</p>
+                </div>
+                <div class="cta-actions">
+                    <a href="mailto:kasialgorithms@gmail.com?subject=New%20project%20enquiry" class="btn btn-accent">Start a project</a>
+                    <a href="{% url 'nazire' %}" class="btn btn-ghost-light">Meet the founder</a>
+                </div>
             </div>
         </div>
-    </footer>
+    </section>
 
-    <!-- Intersection Observer & Interactions -->
+    {% include 'core/partials/footer.html' %}
+    {% include 'core/partials/site_js.html' %}
+
     <script>
         document.addEventListener('DOMContentLoaded', () => {
-            // Scroll Reveals
-            const observerOptions = {
-                root: null,
-                rootMargin: '0px',
-                threshold: 0.1
-            };
-
-            const observer = new IntersectionObserver((entries, observer) => {
-                entries.forEach(entry => {
-                    if (entry.isIntersecting) {
-                        entry.target.classList.add('active');
-                        // Optional: stop observing once revealed
-                        // observer.unobserve(entry.target); 
-                    }
-                });
-            }, observerOptions);
-
-            document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
-
-            // Navbar Scrolled State
-            const navbar = document.getElementById('navbar');
-            window.addEventListener('scroll', () => {
-                if (window.scrollY > 50) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            });
-
-            // Scroll to Top
-            document.getElementById('scrollToTop').addEventListener('click', () => {
-                window.scrollTo({ top: 0, behavior: 'smooth' });
-            });
-
-            // Typewriter Effect
-            const textToType = "We engineer intelligent software for modern businesses.";
+            // Typewriter effect (hero)
+            const textToType = "We engineer intelligent software for business, enterprise and education.";
             const typeTarget = document.getElementById('typewriter-text');
             let typeIndex = 0;
-            
             function typeWriter() {
                 if (typeIndex < textToType.length) {
                     typeTarget.innerHTML += textToType.charAt(typeIndex);
                     typeIndex++;
-                    setTimeout(typeWriter, 40); // typing speed
+                    setTimeout(typeWriter, 40);
                 }
             }
-            // start typing slightly after load
             setTimeout(typeWriter, 500);
 
-            // Carousel Slider Logic
+            // Portfolio carousel
             const sliderTrack = document.getElementById('sliderTrack');
             const prevBtn = document.getElementById('prevBtn');
             const nextBtn = document.getElementById('nextBtn');
-
-            if(sliderTrack && prevBtn && nextBtn) {
-                const scrollAmount = window.innerWidth > 768 ? 800 : 350; // approximate width of a card + gap
-
-                nextBtn.addEventListener('click', () => {
-                    sliderTrack.scrollBy({ left: scrollAmount, behavior: 'smooth' });
-                });
-
-                prevBtn.addEventListener('click', () => {
-                    sliderTrack.scrollBy({ left: -scrollAmount, behavior: 'smooth' });
-                });
+            if (sliderTrack && prevBtn && nextBtn) {
+                const step = () => {
+                    const card = sliderTrack.querySelector('.carousel-card');
+                    return card ? card.getBoundingClientRect().width + 32 : 800;
+                };
+                nextBtn.addEventListener('click', () => sliderTrack.scrollBy({ left: step(), behavior: 'smooth' }));
+                prevBtn.addEventListener('click', () => sliderTrack.scrollBy({ left: -step(), behavior: 'smooth' }));
             }
         });
     </script>

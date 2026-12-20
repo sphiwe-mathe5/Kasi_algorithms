@@ -1,120 +1,21 @@
-
-{% load crispy_forms_tags %}
-{% load static %}
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="utf-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-    <link rel="icon" href="{% static 'images/KasiAlgo2.png' %}">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
-    <title>Kasi Algorithms</title>
-    <style>
-        .form-container {
-          display: flex;
-          justify-content: center;
-          align-items: center;
-          min-height: 100vh;
-          background-color: #f0f2f5;
-          padding: 20px;
-        }
-        .form-content {
-          background-color: #ffffff;
-          border-radius: 8px;
-          box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
-          padding: 40px;
-          width: 100%;
-          max-width: 500px;
-        }
-        .form-title {
-          color: #333;
-          font-size: 24px;
-          font-weight: bold;
-          margin-bottom: 24px;
-          text-align: center;
-        }
-        .post-form {
-          display: flex;
-          flex-direction: column;
-          gap: 20px;
-        }
-        .form-group {
-          display: flex;
-          flex-direction: column;
-          gap: 8px;
-        }
-        .form-group label {
-          color: #555;
-          font-size: 14px;
-          font-weight: bold;
-        }
-        .form-group input,
-        .form-group textarea {
-          padding: 10px;
-          border-radius: 4px;
-          border: 1px solid #ddd;
-          font-size: 16px;
-          transition: border-color 0.3s ease;
-        }
-        .form-group input:focus,
-        .form-group textarea:focus {
-          border-color: #007bff;
-          outline: none;
-        }
-        .form-group textarea {
-          min-height: 120px;
-          resize: vertical;
-        }
-        .btn-submit {
-          background-color: #007bff;
-          color: #fff;
-          border: none;
-          border-radius: 4px;
-          padding: 12px 20px;
-          font-size: 16px;
-          font-weight: bold;
-          cursor: pointer;
-          transition: background-color 0.3s ease;
-        }
-        .btn-submit:hover {
-          background-color: #0056b3;
-        }
-        .error-message {
-          color: #dc3545;
-          font-size: 14px;
-          margin-top: 4px;
-        }
-    </style>
-      <div class="form-container">
-        <div class="form-content">
-          <h2 class="form-title">Create a New Post</h2>
-          <form method="POST" enctype="multipart/form-data" class="post-form">
-            {% csrf_token %}
-            {% if form.non_field_errors %}
-              <div class="error-message">
-                {% for error in form.non_field_errors %}
-                  <p>{{ error }}</p>
-                {% endfor %}
-              </div>
-            {% endif %}
-            {% for field in form %}
-              <div class="form-group">
-                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
-                {{ field }}
-                {% if field.errors %}
-                  <div class="error-message">
-                    {% for error in field.errors %}
-                      <p>{{ error }}</p>
-                    {% endfor %}
-                  </div>
-                {% endif %}
-              </div>
-            {% endfor %}
-            <div class="form-group">
-              <button class="btn-submit" type="submit" name="submit_post">Create Post</button>
-            </div>
-          </form>
+{% extends 'core/app_base.html' %}
+{% block title %}{% if object %}Edit application{% else %}New application{% endif %}{% endblock %}
+{% block content %}
+<a href="{% if object %}{% url 'post-detail' object.pk %}{% else %}{% url 'user-posts' user.username %}{% endif %}" class="breadcrumb"><i class="fas fa-arrow-left"></i> {% if object %}Back to application{% else %}My applications{% endif %}</a>
+<div class="page-header">
+    <div>
+        <h1>{% if object %}Edit application{% else %}List a new application{% endif %}</h1>
+        <p>{% if object %}Update the details people see about your application.{% else %}Share what you've built so people can discover it.{% endif %}</p>
+    </div>
+</div>
+<div class="panel" style="max-width: 760px;">
+    <form method="post" enctype="multipart/form-data" novalidate>
+        {% csrf_token %}
+        {% include 'submit/_form_fields.html' %}
+        <div class="form-actions">
+            <a href="{% if object %}{% url 'post-detail' object.pk %}{% else %}{% url 'user-posts' user.username %}{% endif %}" class="btn btn-sm btn-outline">Cancel</a>
+            <button type="submit" class="btn btn-sm btn-primary" name="submit_post">{% if object %}Save changes{% else %}Publish application{% endif %}</button>
         </div>
-      </div>
-</body>
-</html>
+    </form>
+</div>
+{% endblock %}

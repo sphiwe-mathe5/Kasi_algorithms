@@ -34,6 +34,11 @@ class Profile(models.Model):
             except Exception as e:
                 print(f"Error processing image: {e}")
 
+        # The row already exists after the first save, so update it rather than
+        # inserting again (create() passes force_insert=True, which made this
+        # second save fail with a duplicate key error).
+        kwargs.pop('force_insert', None)
+        kwargs['force_update'] = True
         super().save(*args, **kwargs)
 
     

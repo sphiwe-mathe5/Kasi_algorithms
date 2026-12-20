@@ -1,0 +1,67 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#000c66">
+    {% block meta %}<meta name="robots" content="noindex">{% endblock %}
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/premium.css' %}">
+    <link rel="icon" href="{% static 'images/KasiAlgo2.png' %}">
+    <title>{% block title %}Dashboard{% endblock %} | Kasi Algorithms</title>
+</head>
+<body class="app-page">
+    <header class="app-bar" id="navbar">
+        <div class="container app-bar-inner">
+            <a href="{% url 'index' %}" class="nav-brand" aria-label="Kasi Algorithms home">
+                <img src="{% static 'images/KasiAlgo.png' %}" alt="Kasi Algorithms" class="nav-logo">
+            </a>
+            <nav class="app-nav" id="nav-links" aria-label="Account">
+                {% if user.is_authenticated %}{% with page=request.resolver_match.url_name %}
+                <a href="{% url 'user-posts' user.username %}" {% if page == 'user-posts' %}class="active" aria-current="page"{% endif %}><i class="fas fa-th-large"></i> My applications</a>
+                <a href="{% url 'post-create' %}" {% if page == 'post-create' %}class="active" aria-current="page"{% endif %}><i class="fas fa-plus"></i> New</a>
+                <a href="{% url 'profile' %}" {% if page == 'profile' %}class="active" aria-current="page"{% endif %}><i class="fas fa-user-cog"></i> Account</a>
+                {% if user.is_staff %}<a href="{% url 'compose_email' %}"><i class="fas fa-envelope"></i> Email</a>{% endif %}
+                <a href="{% url 'index' %}"><i class="fas fa-globe-africa"></i> Website</a>
+                <form method="post" action="{% url 'logout' %}" class="app-nav-form">
+                    {% csrf_token %}
+                    <button type="submit"><i class="fas fa-sign-out-alt"></i> Sign out</button>
+                </form>
+                {% endwith %}{% else %}
+                <a href="{% url 'index' %}">Website</a>
+                <a href="{% url 'about' %}">Company</a>
+                <a href="{% url 'nazire' %}">Founder</a>
+                <a href="{% url 'login' %}" class="app-nav-cta">Sign in</a>
+                {% endif %}
+            </nav>
+            <button class="nav-toggle" id="nav-toggle" aria-label="Open menu" aria-expanded="false" aria-controls="nav-links">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    {% include 'core/partials/messages.html' %}
+
+    <main class="app-main">
+        <div class="container">
+            {% block content %}{% endblock %}
+        </div>
+    </main>
+
+    <footer class="app-footer">
+        <div class="container app-footer-inner">
+            <p>&copy; {% now "Y" %} Kasi Algorithms</p>
+            <nav>
+                <a href="{% url 'about' %}">About</a>
+                <a href="{% url 'nazire' %}">Founder</a>
+                <a href="{% url 'terms' %}#terms">Terms</a>
+                <a href="{% url 'terms' %}#privacy">Privacy</a>
+            </nav>
+        </div>
+    </footer>
+
+    {% include 'core/partials/site_js.html' %}
+    {% block scripts %}{% endblock %}
+</body>
+</html>

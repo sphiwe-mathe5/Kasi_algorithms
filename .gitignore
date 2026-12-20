@@ -7,7 +7,7 @@ db.sqlite3
 db.sqlite3-journal
 media
 
-
+run_local.ps1
 
 
 *.py[cod]
