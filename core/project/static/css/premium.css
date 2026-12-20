@@ -1369,3 +1369,35 @@ dialog.confirm-dialog p { color: var(--text-muted); margin-bottom: 1.75rem; }
 
 /* Keep anchored sections clear of the fixed navbar */
 section[id] { scroll-margin-top: 90px; }
+
+/* Error pages (404) */
+.error-page { padding: 150px 0 6rem; min-height: 70vh; display: flex; align-items: center; }
+.error-grid { display: grid; grid-template-columns: 1fr; gap: 3.5rem; align-items: center; }
+@media (min-width: 992px) { .error-grid { grid-template-columns: 1fr 1.1fr; } }
+
+.error-code { position: relative; justify-self: center; padding: 2.5rem 3rem; }
+.error-block {
+  position: absolute; inset: 0; border-radius: 32px; background: var(--primary);
+  transform: rotate(-4deg);
+}
+.error-digits {
+  position: relative; display: block; padding: 1.5rem 2.5rem; border-radius: 24px;
+  background: #fff; border: 4px solid var(--secondary); box-shadow: 8px 8px 0 var(--secondary);
+  font-size: clamp(5rem, 14vw, 9rem); font-weight: 900; line-height: 1; letter-spacing: -0.05em;
+  color: var(--secondary);
+}
+.error-sticker {
+  position: absolute; right: -0.5rem; bottom: 0.5rem; padding: 0.5rem 1rem; border-radius: 12px;
+  background: var(--accent); color: #fff; font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+  border: 2px solid var(--secondary); box-shadow: 4px 4px 0 var(--secondary);
+  transform: rotate(6deg); transition: transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.error-code:hover .error-sticker { transform: rotate(0deg) scale(1.08); }
+
+.error-text h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; color: var(--secondary); margin-bottom: 1rem; }
+.error-text p { color: var(--text-muted); font-size: 1.1rem; max-width: 520px; margin-bottom: 2rem; }
+
+.error-links { list-style: none; display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; margin-top: 2.25rem; padding-top: 1.5rem; border-top: 1px solid var(--border); }
+.error-links a { color: var(--secondary); font-weight: 600; font-size: 0.95rem; }
+.error-links a i { font-size: 0.75rem; margin-left: 0.2rem; color: var(--accent); transition: transform var(--transition-fast); }
+.error-links a:hover i { transform: translateX(4px); }

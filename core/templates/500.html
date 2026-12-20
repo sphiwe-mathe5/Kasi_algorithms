@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#000c66">
+    <title>Something went wrong | Kasi Algorithms</title>
+    <!--
+        Kept fully self-contained on purpose: this page is shown when the server
+        has already failed, so it uses no template tags, database, static files
+        or shared includes that could fail again.
+    -->
+    <style>
+        *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+            background: #f8fafc; color: #1a1a2e; min-height: 100vh;
+            display: flex; flex-direction: column;
+        }
+        a { color: inherit; text-decoration: none; }
+        header { padding: 1.5rem 2rem; background: #fff; border-bottom: 1px solid #e2e8f0; }
+        .brand { font-size: 1.35rem; font-weight: 800; color: #000c66; letter-spacing: -0.02em; }
+        .brand span { color: #76cbf4; }
+        main { flex: 1; display: flex; align-items: center; padding: 4rem 1.5rem; }
+        .wrap { max-width: 1100px; margin: 0 auto; width: 100%; display: grid; gap: 3.5rem; align-items: center; }
+        @media (min-width: 900px) { .wrap { grid-template-columns: 1fr 1.1fr; } }
+        .code { position: relative; justify-self: center; padding: 2.5rem 3rem; }
+        .code .block { position: absolute; inset: 0; border-radius: 32px; background: #ff833e; transform: rotate(4deg); }
+        .code .digits {
+            position: relative; display: block; padding: 1.5rem 2.5rem; border-radius: 24px;
+            background: #fff; border: 4px solid #000c66; box-shadow: 8px 8px 0 #000c66;
+            font-size: clamp(5rem, 14vw, 9rem); font-weight: 900; line-height: 1; letter-spacing: -0.05em; color: #000c66;
+        }
+        .code .sticker {
+            position: absolute; left: -0.5rem; bottom: 0.5rem; padding: 0.5rem 1rem; border-radius: 12px;
+            background: #76cbf4; color: #000c66; font-size: 0.85rem; font-weight: 700; white-space: nowrap;
+            border: 2px solid #000c66; box-shadow: 4px 4px 0 #000c66; transform: rotate(-6deg);
+        }
+        .eyebrow { display: inline-flex; align-items: center; gap: 0.6rem; font-size: 0.8rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: #ff833e; margin-bottom: 1rem; }
+        .eyebrow::before { content: ""; width: 24px; height: 2px; background: #ff833e; }
+        h1 { font-size: clamp(2rem, 4vw, 3rem); line-height: 1.1; letter-spacing: -0.03em; color: #000c66; margin-bottom: 1rem; }
+        p { color: #64748b; font-size: 1.1rem; line-height: 1.6; max-width: 520px; margin-bottom: 2rem; }
+        .row { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+        .btn { display: inline-flex; align-items: center; gap: 0.5rem; padding: 0.8rem 1.5rem; border-radius: 100px; font-weight: 600; font-size: 0.95rem; border: 2px solid #000c66; cursor: pointer; transition: transform 0.15s ease; font-family: inherit; }
+        .btn:hover { transform: translateY(-2px); }
+        .btn-primary { background: #000c66; color: #fff; }
+        .btn-outline { background: #fff; color: #000c66; }
+        footer { padding: 1.5rem 2rem; text-align: center; font-size: 0.85rem; color: #64748b; border-top: 1px solid #e2e8f0; background: #fff; }
+        footer a { color: #000c66; font-weight: 600; }
+    </style>
+</head>
+<body>
+    <header><a href="/" class="brand">Kasi <span>Algorithms</span></a></header>
+
+    <main>
+        <div class="wrap">
+            <div class="code" aria-hidden="true">
+                <span class="block"></span>
+                <span class="digits">500</span>
+                <span class="sticker">We're on it</span>
+            </div>
+            <div>
+                <span class="eyebrow">Error 500</span>
+                <h1>Something went wrong on our side.</h1>
+                <p>This isn't your fault. Our server hit an unexpected problem, and it has been logged so we can fix it. Please try again in a moment.</p>
+                <div class="row">
+                    <button type="button" class="btn btn-primary" onclick="location.reload()">Try again</button>
+                    <a href="/" class="btn btn-outline">Back to home</a>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer>Still not working? Email us at <a href="mailto:kasialgorithms@gmail.com">kasialgorithms@gmail.com</a></footer>
+</body>
+</html>

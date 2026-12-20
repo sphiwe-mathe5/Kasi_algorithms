@@ -1,0 +1,46 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex">
+    <meta name="theme-color" content="#000c66">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/premium.css' %}">
+    <link rel="icon" href="{% static 'images/KasiAlgo2.png' %}">
+    <title>Page not found | Kasi Algorithms</title>
+</head>
+<body>
+
+    {% include 'core/partials/navbar.html' %}
+
+    <main class="error-page">
+        <div class="container error-grid">
+            <div class="error-code" aria-hidden="true">
+                <span class="error-block"></span>
+                <span class="error-digits">404</span>
+                <span class="error-sticker">Route not found</span>
+            </div>
+            <div class="error-text">
+                <span class="eyebrow">Error 404</span>
+                <h1>This page took a different route.</h1>
+                <p>The page you're looking for doesn't exist, has moved, or the link was mistyped. Let's get you back on track.</p>
+                <div class="btn-row">
+                    <a href="{% url 'index' %}" class="btn btn-sm btn-primary"><i class="fas fa-house"></i> Back to home</a>
+                    <a href="{% url 'index' %}#services" class="btn btn-sm btn-outline">Our services</a>
+                </div>
+                <ul class="error-links">
+                    <li><a href="{% url 'about' %}">Company <i class="fas fa-arrow-right"></i></a></li>
+                    <li><a href="{% url 'index' %}#portfolio">Portfolio <i class="fas fa-arrow-right"></i></a></li>
+                    <li><a href="{% url 'nazire' %}">Founder <i class="fas fa-arrow-right"></i></a></li>
+                    <li><a href="mailto:kasialgorithms@gmail.com">Contact us <i class="fas fa-arrow-right"></i></a></li>
+                </ul>
+            </div>
+        </div>
+    </main>
+
+    {% include 'core/partials/footer.html' %}
+    {% include 'core/partials/site_js.html' %}
+</body>
+</html>
