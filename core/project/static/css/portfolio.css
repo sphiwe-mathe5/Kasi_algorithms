@@ -318,7 +318,6 @@
   border-radius: var(--border-radius);
   background: #fff;
   border: 1px solid var(--border);
-  border-left: 4px solid var(--accent);
 }
 
 .pf-principles strong { display: block; color: var(--secondary); margin-bottom: 0.2rem; }
